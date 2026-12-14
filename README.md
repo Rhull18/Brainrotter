@@ -6,6 +6,12 @@
 
 A small browser extension that moves to the next YouTube Short when the current one ends. Put Shorts on your second monitor and keep your hands free.
 
+<p align="center">
+  <img src="docs/popup-minutes.png" alt="Brainrotter popup in Minutes mode, with auto-scroll on and 9:58 left" width="280">
+  &nbsp;&nbsp;
+  <img src="docs/popup-videos.png" alt="Brainrotter popup in Videos mode, with auto-scroll on and 3 videos left" width="280">
+</p>
+
 ## Features
 
 - **Auto-scroll:** goes to the next Short when the current one finishes, instead of looping it.
@@ -57,6 +63,7 @@ Brainrotter doesn't collect or send any data. It runs only on `www.youtube.com` 
 | `popup.html`, `popup.js` | The popup and its controls |
 | `defaults.js` | Default settings |
 | `icons/` | Extension icons |
+| `docs/` | Screenshots for this page |
 
 There is no build step. After editing a file, reload the extension and refresh YouTube.
 
