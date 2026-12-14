@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Brainrotter</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #212121);
+      --text: light-dark(#0f0f0f, #f1f1f1);
+      --muted: light-dark(#606060, #aaa);
+      --track: light-dark(#e5e5e5, #3a3a3a);
+      --accent: #e00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 20px;
+      font: 14px system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1 { margin: 0 0 16px; font-size: 15px; text-align: center; }
+    h2 { margin: 0 0 10px; font-size: 14px; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    #power {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto;
+      border: 0;
+      border-radius: 50%;
+      background: var(--track);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    #power[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 24px #e008;
+    }
+    #power svg { width: 52px; height: 52px; }
+    #status { margin: 12px 0 0; text-align: center; font-weight: 600; }
+    #timer { margin: 8px 0 20px; min-height: 52px; text-align: center; }
+    #timeLeft { display: block; font-size: 30px; font-weight: 700; line-height: 34px; font-variant-numeric: tabular-nums; }
+    #timeLeft:empty { display: none; }
+    #timeNote { font-size: 12px; color: var(--muted); }
+
+    section { padding-top: 16px; border-top: 1px solid var(--track); }
+    .modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--track);
+    }
+    .modes button {
+      padding: 7px;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+    }
+    .modes button[aria-pressed="true"] {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    #slider {
+      appearance: none;
+      display: block;
+      width: calc(100% - 24px);
+      height: 6px;
+      margin: 22px 12px 14px;
+      border-radius: 3px;
+      background: var(--track);
+      cursor: pointer;
+    }
+    #slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    /* Each label is centred under its slider stop: slider margin + half the thumb */
+    .stops { position: relative; height: 18px; margin: 0 22px; font-size: 12px; color: var(--muted); }
+    .stops span { position: absolute; transform: translateX(-50%); white-space: nowrap; cursor: pointer; }
+    .stops span.active { color: var(--text); font-weight: 600; }
+
+    /* Sits exactly where the "Custom" label was */
+    #custom {
+      position: absolute;
+      left: 100%;
+      top: -5px;
+      width: 44px;
+      padding: 4px;
+      transform: translateX(-50%);
+      border: 1px solid var(--muted);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      text-align: center;
+    }
+    #custom[hidden] { display: none; }
+    #custom:focus { outline: none; border-color: var(--accent); }
+    #summary { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Brainrotter</h1>
+  <button id="power" aria-label="Auto-scroll" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 3v9M6.6 6.6a7.6 7.6 0 1 0 10.8 0"/>
+    </svg>
+  </button>
+  <p id="status"></p>
+  <div id="timer"><span id="timeLeft"></span><span id="timeNote"></span></div>
+
+  <section>
+    <h2>Pause after</h2>
+    <div class="modes" role="group" aria-label="Count by">
+      <button data-mode="minutes">Minutes</button>
+      <button data-mode="videos">Videos</button>
+    </div>
+    <input type="range" id="slider" min="0" max="4" step="1" aria-label="Ask after">
+    <div class="stops">
+      <div id="stops" aria-hidden="true"></div>
+      <input type="text" id="custom" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Custom amount" hidden>
+    </div>
+    <p id="summary"></p>
+  </section>
+
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
